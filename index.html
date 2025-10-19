@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>William - WebPerdana Name Card</title>
+    <style>
+        /* --- Google Fonts Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lato:wght@300;400&display=swap');
+
+        /* --- CSS Variables for Easy Customization --- */
+        :root {
+            --bg-color: #FFFFFF;
+            --text-color: #333333;
+            --accent-color: #007BFF;
+            --card-width: 350px;
+            --card-height: 200px;
+        }
+
+        /* --- Basic Page Styling --- */
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Lato', sans-serif;
+            color: var(--text-color);
+        }
+
+        /* --- Card Container --- */
+        .card-container {
+            display: flex;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        /* --- Individual Card Side Styling --- */
+        .card-side {
+            width: var(--card-width);
+            height: var(--card-height);
+            background-color: var(--bg-color);
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card-side:hover {
+            transform: translateY(-5px);
+        }
+
+        /* --- FRONT SIDE --- */
+        .front {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .front::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background-color: var(--accent-color);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -1px;
+            color: var(--text-color);
+        }
+
+        .tagline {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: #666;
+        }
+
+        /* --- BACK SIDE --- */
+        .back {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .name-title {
+            margin-bottom: 15px;
+        }
+
+        /* --- UPDATED: Changed name color to black --- */
+        .name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #000000; /* Changed from var(--accent-color) to black */
+            margin: 0;
+        }
+
+        .title {
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        .contact-info p {
+            font-size: 0.85rem;
+            margin: 4px 0;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info .label {
+            font-weight: 700;
+            display: inline-block;
+            width: 45px; /* Aligns the info vertically */
+        }
+
+        /* --- Styling for the social media icon --- */
+        .social-icon {
+            width: 16px;
+            height: 16px;
+            fill: var(--text-color);
+            margin-right: 2px; /* Adds a little space between icon and text */
+        }
+
+        .services {
+            font-size: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #000;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+      
+
+        <!-- BACK SIDE OF THE CARD -->
+        <div class="card-side back">
+            <div>
+                <div class="name-title">
+                    <h1 class="name">William</h1>
+                    <!-- UPDATED: Changed title text -->
+                    <p class="title">CEO at <strong>WebPerdana</strong> (Digital Development Solution)</p>
+                </div>
+                <div class="contact-info">
+                    <p><span class="label">P:</span> 0851 7955 2735</p>
+                    <p><span class="label">E:</span> webperdana.cs@gmail.com</p>
+                    <p><span class="label">W:</span> webperdana.com</p>
+                    
+                    <!-- Instagram contact line with icon -->
+                    <p>
+                        <span class="label">
+                            <!-- Instagram SVG Icon -->
+                            <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.405a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                            </svg>
+                        </span>
+                        @webperdana
+                    </p>
+                </div>
+            </div>
+            <div class="services">
+                Website • Web App • Mobile App Development
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
